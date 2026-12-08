@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d0b">
+<title>GOAL EDGE</title>
+
+<style>
+:root{color-scheme:dark;--bg:#090d0b;--panel:#111a15;--panel2:#17231b;--line:#26372b;--txt:#f2f7f2;--muted:#9aada0;--green:#a4ff4f;--red:#ff7777;--amber:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1d3524 0,transparent 35%),var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 14px}.brand{font-weight:900;letter-spacing:1.5px;font-size:23px}.brand span{color:var(--green)}.sub{font-size:11px;color:var(--muted);margin-top:3px}.pill{border:1px solid #45612f;color:var(--green);border-radius:20px;padding:6px 9px;font-size:10px;font-weight:700}
+nav{display:flex;gap:7px;overflow:auto;padding:5px 0 15px;position:sticky;top:0;background:#090d0bf2;z-index:5}
+nav button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:11px;padding:10px 12px;font-weight:650;white-space:nowrap}nav button.active,.btn.primary{background:var(--green);color:#10170d;border-color:var(--green)}
+h1{font-size:22px;margin:12px 0 4px}h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.metric,.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:13px}.metric b{display:block;font-size:21px}.metric span{font-size:10px;color:var(--muted)}
+.card{margin:11px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:10px;border-radius:20px;padding:5px 8px;background:#24341e;color:var(--green);font-weight:700}.tag.warn{background:#3b321c;color:var(--amber)}.tag.bad{background:#3d2222;color:var(--red)}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,select{width:100%;background:#0b120e;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.result{background:#0b130d;border:1px solid #38522a;border-radius:12px;padding:12px;margin-top:12px}.result strong{color:var(--green);font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:600}
+section{display:none}section.show{display:block}.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#211e14;border-radius:7px;color:#e8d9ad;font-size:12px;line-height:1.45}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:20px 4px}
+button{cursor:pointer}button:active{transform:scale(.99)}.full{width:100%;margin-top:10px}
+@media(min-width:700px){body{max-width:760px;margin:auto}.grid{gap:12px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">GOAL <span>EDGE</span></div><div class="sub">FOOTBALL GOALS VALUE ANALYZER · MOBILE</div></div><div class="pill">MVP 0.1</div></header>
+<nav>
+<button class="active" data-tab="dash">Painel</button><button data-tab="calc">Calculadora</button><button data-tab="live">Live</button><button data-tab="history">Registo</button><button data-tab="settings">Regras</button>
+</nav>
+<section id="dash" class="show">
+<h1>Painel de oportunidades</h1><div class="muted small">Pré-jogo + ao vivo · Principais ligas europeias</div>
+<div class="grid"><div class="metric"><b id="nBets">0</b><span>APOSTAS REGISTADAS</span></div><div class="metric"><b id="roi">—</b><span>ROI REAL</span></div><div class="metric"><b id="nOpp">0</b><span>OPORTUNIDADES</span></div></div>
+<div class="notice">Scanner automático ainda não ligado a feeds de jogos ou odds. Não existem oportunidades verificadas neste momento. Não uses valores introduzidos manualmente como alertas reais.</div>
+<div class="card"><div class="row"><h2>Mercados cobertos</h2><span class="tag">Poisson</span></div><p class="small muted">Total do jogo: Over/Under 0.5 a 5.5</p><p class="small muted">Cada equipa: Over/Under 0.5 a 3.5</p><p class="small muted">Pré-jogo e estimativa de golos restantes em live</p></div>
+<div class="card"><h2>Como começar</h2><p class="small muted">Abre Calculadora, introduz as expectativas de golos e a odd disponível. O GOAL EDGE calcula a odd justa e o valor esperado estimado. Só regista como aposta real quando a confirmares manualmente.</p><button class="btn primary" onclick="tab('calc')">Abrir calculadora</button></div>
+</section>
+<section id="calc">
+<h1>Calculadora de valor</h1><div class="muted small">Modelo Poisson independente · estimativa, não garantia</div>
+<div class="card">
+<div class="formgrid"><div><label>λ equipa casa</label><input id="lh" type="number" min="0" max="6" step=".05" value="1.55"></div><div><label>λ equipa fora</label><input id="la" type="number" min="0" max="6" step=".05" value="1.05"></div></div>
+<label>Mercado</label><select id="market"><option value="total_over">Total jogo — Over</option><option value="total_under">Total jogo — Under</option><option value="home_over">Casa — Over</option><option value="home_under">Casa — Under</option><option value="away_over">Fora — Over</option><option value="away_under">Fora — Under</option></select>
+<div class="formgrid"><div><label>Linha de golos</label><select id="line"><option>0.5</option><option>1.5</option><option selected>2.5</option><option>3.5</option><option>4.5</option><option>5.5</option></select></div><div><label>Odd oferecida</label><input id="odds" type="number" min="1.01" step=".01" value="1.90"></div></div>
+<button class="btn primary full" onclick="calculate()">Calcular valor</button>
+<div id="calcResult" class="result" aria-live="polite">Introduz os dados e calcula a probabilidade estimada.</div>
+</div>
+<div class="notice">A qualidade do resultado depende dos λ introduzidos. Não são previsões automáticas nem dados de xG recolhidos em direto.</div>
+</section>
+<section id="live">
+<h1>Modo live</h1><div class="muted small">Estimativa manual dos golos restantes</div>
+<div class="card">
+<div class="formgrid"><div><label>Minuto</label><input id="minute" type="number" min="1" max="120" value="65"></div><div><label>Golos atuais</label><input id="score" type="number" min="0" max="15" value="1"></div></div>
+<div class="formgrid"><div><label>λ restante casa</label><input id="rlh" type="number" min="0" max="5" step=".05" value=".45"></div><div><label>λ restante fora</label><input id="rla" type="number" min="0" max="5" step=".05" value=".35"></div></div>
+<label>Mercado total restante</label><select id="liveLine"><option value="0.5">Pelo menos mais 1 golo (Over 0.5 restante)</option><option value="1.5">Pelo menos mais 2 golos (Over 1.5 restante)</option></select>
+<label>Odd oferecida</label><input id="liveOdds" type="number" min="1.01" step=".01" value="2.10">
+<button class="btn primary full" onclick="calcLive()">Calcular cenário live</button>
+<div id="liveResult" class="result">Preenche os dados do jogo para estimar a probabilidade de golos restantes.</div>
+</div>
+<div class="notice">O λ restante tem de refletir minuto, ritmo, xG, remates, expulsões e contexto. Sem feed live, o sistema não consegue validar estes dados sozinho.</div>
+</section>
+<section id="history">
+<h1>Histórico de apostas reais</h1><div class="muted small">Só regista apostas que confirmaste ter colocado.</div>
+<div class="card">
+<label>Jogo / seleção</label><input id="betName" placeholder="Ex.: Equipa A Over 1.5">
+<div class="formgrid"><div><label>Odd</label><input id="betOdd" type="number" step=".01" placeholder="1.85"></div><div><label>Stake (€)</label><input id="betStake" type="number" step=".01" placeholder="10"></div></div>
+<label>Estado</label><select id="betStatus"><option value="open">Aberta</option><option value="won">Ganha</option><option value="lost">Perdida</option><option value="void">Anulada</option></select>
+<button class="btn primary full" onclick="addBet()">Guardar aposta real</button>
+</div><div id="bets"></div><button class="btn full" onclick="exportCSV()">Exportar histórico CSV</button>
+</section>
+<section id="settings">
+<h1>Regras atuais</h1>
+<div class="card"><table><tr><th>Parâmetro</th><th>Regra</th></tr><tr><td>Odd mínima / máxima</td><td>1.35 / 2.20</td></tr><tr><td>EV mínimo</td><td>+5%</td></tr><tr><td>Probabilidade mínima</td><td>60%</td></tr><tr><td>Edge mínimo</td><td>3 pontos percentuais</td></tr><tr><td>Stake base</td><td>0,5% da banca</td></tr><tr><td>Exposição diária</td><td>2% da banca</td></tr></table></div>
+<div class="notice">Estes filtros são parâmetros experimentais. Não demonstram rentabilidade. Antes de apostar dinheiro real, é necessário backtesting fora da amostra e validação da calibração.</div>
+<div class="card"><h2>Estado das integrações</h2><p class="small">Calendário europeu: não ligado</p><p class="small">xG / estatísticas: não ligado</p><p class="small">Betano: não ligado</p><p class="small">22Bet: não ligado</p><p class="small">Notificações: não ligadas</p></div>
+</section>
+<footer>GOAL EDGE · Ferramenta experimental de análise. Não garante lucro. Apostar envolve risco.</footer>
+<script>
+const $=id=>document.getElementById(id);
+function tab(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('show',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+function pois(l,k){let p=Math.exp(-l),sum=p;if(k===0)return p;for(let i=1;i<=k;i++){p*=l/i;sum+=p;}return sum;}
+function probOver(l,line){let k=Math.floor(Number(line));return Math.max(0,1-pois(l,k));}
+function probUnder(l,line){let k=Math.floor(Number(line));return pois(l,k);}
+function calculate(){
+ let h=+$('lh').value,a=+$('la').value,od=+$('odds').value,line=+$('line').value,m=$('market').value;
+ if(h<0||a<0||od<=1){$('calcResult').textContent='Verifica os valores introduzidos.';return;}
+ let lam=m.startsWith('total')?h+a:(m.startsWith('home')?h:a);
+ let p=m.endsWith('over')?probOver(lam,line):probUnder(lam,line);
+ let fair=p>0?1/p:Infinity,ev=p*od-1;
+ let pass=od>=1.35&&od<=2.20&&p>=.60&&ev>=.05;
+ $('calcResult').innerHTML=`<div class="row"><span>Probabilidade estimada</span><strong>${(p*100).toFixed(1)}%</strong></div><p>Odd justa: <b>${fair.toFixed(2)}</b></p><p>EV estimado: <b style="color:${ev>=0?'var(--green)':'var(--red)'}">${(ev*100).toFixed(1)}%</b></p><p>Filtro experimental: <span class="tag ${pass?'':'warn'}">${pass?'PASSA FILTROS':'NÃO PASSA'}</span></p><small class="muted">Não é uma recomendação de aposta: depende da qualidade das expectativas λ.</small>`;
+}
+function calcLive(){
+ let min=+$('minute').value,score=+$('score').value,h=+$('rlh').value,a=+$('rla').value,od=+$('liveOdds').value,line=+$('liveLine').value;
+ if(min<1||min>120||score<0||h<0||a<0||od<=1){$('liveResult').textContent='Verifica os valores introduzidos.';return;}
+ let p=probOver(h+a,line),fair=1/p,ev=p*od-1;
+ $('liveResult').innerHTML=`<div class="row"><span>Probabilidade estimada</span><strong>${(p*100).toFixed(1)}%</strong></div><p>Odd justa: <b>${fair.toFixed(2)}</b></p><p>EV estimado: <b>${(ev*100).toFixed(1)}%</b></p><small class="muted">Minuto ${min}, golos atuais: ${score}. Esta conta refere-se apenas a golos adicionais. O resultado atual não altera a distribuição dos golos restantes.</small>`;
+}
+function getBets(){try{return JSON.parse(localStorage.getItem('ge_bets')||'[]')}catch(e){return[]}}
+function saveBets(b){localStorage.setItem('ge_bets',JSON.stringify(b));renderBets()}
+function addBet(){let name=$('betName').value.trim(),odd=+$('betOdd').value,stake=+$('betStake').value,status=$('betStatus').value;if(!name||odd<=1||stake<=0){alert('Preenche seleção, odd e stake válidas.');return;}let b=getBets();b.unshift({name,odd,stake,status,date:new Date().toISOString()});saveBets(b);$('betName').value='';}
+function renderBets(){let b=getBets();$('nBets').textContent=b.length;$('bets').innerHTML=b.length?b.map((x,i)=>`<div class="card"><div class="row"><b>${escapeHtml(x.name)}</b><span class="tag">${x.status}</span></div><p class="small muted">Odd ${x.odd} · Stake €${x.stake.toFixed(2)} · ${new Date(x.date).toLocaleDateString('pt-PT')}</p>${x.status==='open'?`<button class="btn" onclick="settle(${i},'won')">Ganha</button> <button class="btn" onclick="settle(${i},'lost')">Perdida</button> <button class="btn" onclick="settle(${i},'void')">Anulada</button>`:''}</div>`).join(''):'<p class="muted small">Ainda não existem apostas registadas.</p>';let settled=b.filter(x=>x.status!=='open'),profit=settled.reduce((s,x)=>s+(x.status==='won'?x.stake*(x.odd-1):x.status==='lost'?-x.stake:0),0),turn=settled.reduce((s,x)=>s+(x.status==='void'?0:x.stake),0);$('roi').textContent=turn?(profit/turn*100).toFixed(1)+'%':'—';}
+function settle(i,s){let b=getBets();b[i].status=s;saveBets(b)}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportCSV(){let rows=[['date','selection','odds','stake','status'],...getBets().map(x=>[x.date,x.name,x.odd,x.stake,x.status])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='goal-edge-bets.csv';a.click();URL.revokeObjectURL(a.href)}
+renderBets();
+
+</script>
+</body></html>
